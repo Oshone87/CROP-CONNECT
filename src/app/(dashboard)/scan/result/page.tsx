@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useStore } from "@/store/useStore";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -9,7 +10,7 @@ import { AlertTriangle, CheckCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ScanResultPage() {
+function ScanResultContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const scanResults = useStore((state) => state.scanResults);
@@ -88,5 +89,13 @@ export default function ScanResultPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ScanResultPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ScanResultContent />
+    </Suspense>
   );
 }
